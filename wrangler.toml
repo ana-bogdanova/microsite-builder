@@ -1,0 +1,11 @@
+name = "microsite-builder"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Phase 0: no bindings.
+# Phase 1 adds AUTH_SECRET and SHARED_PASSWORD via `wrangler secret put`.
+# Phase 2 adds [[kv_namespaces]] CONFIG and [[r2_buckets]] LOGOS.
+
+[observability]
+enabled = true
