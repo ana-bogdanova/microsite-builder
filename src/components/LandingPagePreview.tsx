@@ -8,6 +8,11 @@ export type LandingProps = {
   brandColor: string;
   logoUrl: string;
   deviceType: DeviceTypeId;
+  // When true (the default) the preview is wrapped in editor chrome — a
+  // bordered card and a "Live mode preview" label band. Pass false when
+  // rendering the page in actual live mode so it occupies the full viewport
+  // without builder-UI dressing.
+  framed?: boolean;
 };
 
 export const LandingPagePreview: FC<LandingProps> = ({
@@ -15,6 +20,7 @@ export const LandingPagePreview: FC<LandingProps> = ({
   brandColor,
   logoUrl,
   deviceType,
+  framed = true,
 }) => {
   const onBrand = pickTextColor(brandColor);
   const heroText = onBrand === "light" ? "text-white" : "text-slate-900";
@@ -23,12 +29,18 @@ export const LandingPagePreview: FC<LandingProps> = ({
 
   return (
     <section
-      aria-label="Live mode preview"
-      class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+      aria-label={framed ? "Live mode preview" : `${utilityName} landing page`}
+      class={
+        framed
+          ? "overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+          : "bg-white"
+      }
     >
-      <p class="bg-slate-100 px-4 py-2 text-xs font-medium uppercase tracking-wide text-slate-500">
-        Live mode preview
-      </p>
+      {framed ? (
+        <p class="bg-slate-100 px-4 py-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+          Live mode preview
+        </p>
+      ) : null}
 
       <div
         style={`background-color: ${brandColor}`}

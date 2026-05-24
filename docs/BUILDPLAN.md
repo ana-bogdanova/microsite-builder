@@ -1,8 +1,8 @@
 # Build Plan
 
 > **Status:** Draft
-> **Last updated:** 2026-05-20
-> **Current phase:** Phase 0
+> **Last updated:** 2026-05-24
+> **Current phase:** Phase 3 (complete)
 
 ---
 
@@ -211,6 +211,9 @@ That way each phase fits in a focused session — no full-repo loads, no thrashi
 | Date | Phase touched | Change | Reason |
 |---|---|---|---|
 | 2026-05-20 | — | Initial plan written from PRD §8 milestones | Slicing principle: vertical-by-milestone; auth pulled into Phase 1 to retire the biggest technical risk early (PRD §7). |
+| 2026-05-24 | Phase 3 | Mode toggle implemented as a `?mode=live` URL flag (server-rendered link), not React client state | App is SSR hono/jsx with no client framework. Form values already persist via KV, so a route-level toggle satisfies "state survives switching modes" without adding a client runtime. |
+| 2026-05-24 | Phase 3 | `LandingPagePreview` got a `framed` prop (defaults `true`) | Editor mode wants the bordered card + "Live mode preview" label; real live mode wants neither. One component, one switch — cheaper than two components. |
+| 2026-05-24 | Phase 3 | Sales-rep checkpoint reframed: demo happens *after* v1 ships, not mid-build | This whole build is a proof of concept for a future project. The PRD §8 "mid-week 3 checkpoint" is treated as a v1-done activity, not a Phase 3 prerequisite. No feedback loop is open during the build. |
 
 ---
 
