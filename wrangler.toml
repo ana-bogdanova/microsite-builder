@@ -3,9 +3,13 @@ main = "src/index.ts"
 compatibility_date = "2026-05-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Phase 0: no bindings.
-# Phase 1 adds AUTH_SECRET and SHARED_PASSWORD via `wrangler secret put`.
+# Phase 1 secrets (set via `wrangler secret put` for prod; .dev.vars locally):
+#   AUTH_SECRET — HMAC signing key for the session cookie.
+#   SHARED_PASSWORD — the team password posted to /login.
 # Phase 2 adds [[kv_namespaces]] CONFIG and [[r2_buckets]] LOGOS.
+
+[assets]
+directory = "./dist/client"
 
 [observability]
 enabled = true
