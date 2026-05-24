@@ -8,6 +8,14 @@ compatibility_flags = ["nodejs_compat"]
 #   SHARED_PASSWORD — the team password posted to /login.
 # Phase 2 adds [[kv_namespaces]] CONFIG and [[r2_buckets]] LOGOS.
 
+[[kv_namespaces]]
+binding = "CONFIG"
+id = "REPLACE_WITH_PROD_KV_ID"
+
+[[r2_buckets]]
+binding = "LOGOS"
+bucket_name = "microsite-builder-logos"
+
 [assets]
 directory = "./dist/client"
 

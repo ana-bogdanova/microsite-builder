@@ -3,6 +3,8 @@ declare global {
     interface Env {
       AUTH_SECRET: string;
       SHARED_PASSWORD: string;
+      CONFIG: KVNamespace;
+      LOGOS: R2Bucket;
     }
   }
 }

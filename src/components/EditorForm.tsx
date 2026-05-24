@@ -15,7 +15,7 @@ export const EditorForm: FC<{ values: EditorValues }> = ({ values }) => (
         Three fields. Save to render the live mode page below.
       </p>
     </header>
-    <form method="post" action="/render" class="space-y-5">
+    <form method="post" action="/api/config" class="space-y-5">
       <div>
         <label
           for="utilityName"
