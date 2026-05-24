@@ -5,7 +5,8 @@ import { getConfig, putConfig, type Config } from "./config";
 const SAMPLE: Config = {
   utilityName: "ConEd",
   brandColor: "#0066CC",
-  logoUrl: "https://example.com/coned.svg",
+  deviceType: "smart-thermostat",
+  logoKey: "logos/00000000-0000-0000-0000-000000000001",
 };
 
 describe("storage/config", () => {
@@ -27,14 +28,37 @@ describe("storage/config", () => {
     const next: Config = {
       utilityName: "PG&E",
       brandColor: "#1B5E20",
-      logoUrl: "https://example.com/pge.svg",
+      deviceType: "ev-charger",
+      logoKey: "logos/00000000-0000-0000-0000-000000000002",
     };
     await putConfig(env, next);
     expect(await getConfig(env)).toEqual(next);
   });
 
-  it("returns null when stored value is not a valid config shape", async () => {
-    await env.CONFIG.put("current-config", JSON.stringify({ utilityName: 42 }));
+  it("returns null when stored value is missing fields", async () => {
+    await env.CONFIG.put(
+      "current-config",
+      JSON.stringify({ utilityName: "ConEd" }),
+    );
+    expect(await getConfig(env)).toBeNull();
+  });
+
+  it("returns null when deviceType is not in the allowlist", async () => {
+    await env.CONFIG.put(
+      "current-config",
+      JSON.stringify({
+        ...SAMPLE,
+        deviceType: "smart-toaster",
+      }),
+    );
+    expect(await getConfig(env)).toBeNull();
+  });
+
+  it("returns null when logoKey is missing the logos/ prefix", async () => {
+    await env.CONFIG.put(
+      "current-config",
+      JSON.stringify({ ...SAMPLE, logoKey: "../../etc/passwd" }),
+    );
     expect(await getConfig(env)).toBeNull();
   });
 });

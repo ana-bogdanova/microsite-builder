@@ -1,7 +1,12 @@
 import { Hono } from "hono";
-import { EditorForm, type EditorValues } from "../components/EditorForm";
+import {
+  EditorForm,
+  EMPTY_EDITOR_VALUES,
+  type EditorValues,
+} from "../components/EditorForm";
 import { LandingPagePreview } from "../components/LandingPagePreview";
 import { Layout } from "../components/Layout";
+import { logoUrlFor } from "../components/LogoUpload";
 import type { AppEnv } from "../env";
 import { requireAuth } from "../middleware/requireAuth";
 import { getConfig } from "../storage/config";
@@ -9,11 +14,9 @@ import { getConfig } from "../storage/config";
 export const appRoutes = new Hono<AppEnv>();
 appRoutes.use("*", requireAuth);
 
-const EMPTY: EditorValues = { utilityName: "", brandColor: "", logoUrl: "" };
-
 appRoutes.get("/", async (c) => {
   const saved = await getConfig(c.env);
-  const values: EditorValues = saved ?? EMPTY;
+  const values: EditorValues = saved ?? EMPTY_EDITOR_VALUES;
   return c.html(
     <Layout
       title={
@@ -29,7 +32,8 @@ appRoutes.get("/", async (c) => {
             <LandingPagePreview
               utilityName={saved.utilityName}
               brandColor={saved.brandColor}
-              logoUrl={saved.logoUrl}
+              logoUrl={logoUrlFor(saved.logoKey)}
+              deviceType={saved.deviceType}
             />
           </div>
         ) : null}

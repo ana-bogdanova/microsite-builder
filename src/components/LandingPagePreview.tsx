@@ -1,11 +1,13 @@
 import type { FC } from "hono/jsx";
+import type { DeviceTypeId } from "../lib/deviceTypes";
 import { pickTextColor } from "../lib/luminance";
+import { OemLogoStrip } from "./OemLogoStrip";
 
 export type LandingProps = {
   utilityName: string;
   brandColor: string;
   logoUrl: string;
-  deviceType?: string;
+  deviceType: DeviceTypeId;
 };
 
 export const LandingPagePreview: FC<LandingProps> = ({
@@ -93,13 +95,9 @@ export const LandingPagePreview: FC<LandingProps> = ({
         </a>
       </div>
 
-      <footer class="bg-slate-100 px-6 py-8 text-center">
-        <p class="text-sm text-slate-500">
-          {deviceType
-            ? `Device-type footer (${deviceType}) lands in Phase 2.`
-            : "Device-type footer (OEM logos) lands in Phase 2."}
-        </p>
-        <p class="mt-3 text-xs text-slate-500">
+      <footer class="bg-slate-100 px-6 py-8">
+        <OemLogoStrip deviceType={deviceType} />
+        <p class="mt-4 text-center text-xs text-slate-500">
           Resideo, Google Nest, and Tesla are trademarks of their respective
           owners. This page is for demonstration purposes only.
         </p>

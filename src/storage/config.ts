@@ -1,9 +1,13 @@
+import { isDeviceTypeId, type DeviceTypeId } from "../lib/deviceTypes";
+import { LOGO_KEY_PREFIX } from "./logos";
+
 const KEY = "current-config";
 
 export type Config = {
   utilityName: string;
   brandColor: string;
-  logoUrl: string;
+  deviceType: DeviceTypeId;
+  logoKey: string;
 };
 
 export async function getConfig(
@@ -15,14 +19,18 @@ export async function getConfig(
   if (
     typeof obj.utilityName !== "string" ||
     typeof obj.brandColor !== "string" ||
-    typeof obj.logoUrl !== "string"
+    typeof obj.deviceType !== "string" ||
+    typeof obj.logoKey !== "string" ||
+    !isDeviceTypeId(obj.deviceType) ||
+    !obj.logoKey.startsWith(LOGO_KEY_PREFIX)
   ) {
     return null;
   }
   return {
     utilityName: obj.utilityName,
     brandColor: obj.brandColor,
-    logoUrl: obj.logoUrl,
+    deviceType: obj.deviceType,
+    logoKey: obj.logoKey,
   };
 }
 
