@@ -141,6 +141,19 @@ describe("/api/config", () => {
       expect(await env.CONFIG.get("current-config")).toBeNull();
     });
 
+    it("400s when brandColor is not a 6-digit hex", async () => {
+      for (const bad of ["nothex", "#12345", "#GGGGGG", "red", ""]) {
+        const res = await SELF.fetch("http://example.com/api/config", {
+          method: "POST",
+          headers: { Cookie: await authedCookie() },
+          body: buildForm({ brandColor: bad }),
+          redirect: "manual",
+        });
+        expect(res.status, `bad value: ${JSON.stringify(bad)}`).toBe(400);
+        expect(await env.CONFIG.get("current-config")).toBeNull();
+      }
+    });
+
     it("400s when deviceType is not in the allowlist", async () => {
       const res = await SELF.fetch("http://example.com/api/config", {
         method: "POST",

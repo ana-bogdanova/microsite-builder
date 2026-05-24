@@ -16,9 +16,9 @@ configRoutes.use("*", requireAuth);
 
 const HEX = /^#?([0-9A-Fa-f]{6})$/;
 
-function normalizeHex(input: string): string {
+function parseHex(input: string): string | null {
   const m = input.match(HEX);
-  return m ? `#${m[1]!.toUpperCase()}` : "#0F172A";
+  return m ? `#${m[1]!.toUpperCase()}` : null;
 }
 
 configRoutes.get("/api/config", async (c) => {
@@ -29,12 +29,18 @@ configRoutes.get("/api/config", async (c) => {
 configRoutes.post("/api/config", async (c) => {
   const form = await c.req.formData();
   const utilityName = String(form.get("utilityName") ?? "").trim();
-  const brandColor = normalizeHex(String(form.get("brandColor") ?? "").trim());
+  const brandColor = parseHex(String(form.get("brandColor") ?? "").trim());
   const deviceType = String(form.get("deviceType") ?? "").trim();
   const logo = form.get("logo");
 
   if (!utilityName) {
     return c.json({ error: "utilityName is required" }, 400);
+  }
+  if (!brandColor) {
+    return c.json(
+      { error: "brandColor must be a 6-digit hex (e.g. #1E3A8A)" },
+      400,
+    );
   }
   if (!isDeviceTypeId(deviceType)) {
     return c.json({ error: "deviceType is not in the allowlist" }, 400);
