@@ -10,7 +10,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [[kv_namespaces]]
 binding = "CONFIG"
-id = "REPLACE_WITH_PROD_KV_ID"
+id = "5e84e7df930343d3aa9f2c3a07844422"
 
 [[r2_buckets]]
 binding = "LOGOS"
